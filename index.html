@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XORVANTA — Browse Beyond</title>
+<style>
+:root{--bg:#090d14;--panel:#101722;--line:#202b3a;--text:#eef3fb;--muted:#91a0b4;--red:#ef3340;--red2:#a91525}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.23;background-image:radial-gradient(#273447 1px,transparent 1px);background-size:23px 23px;mask-image:linear-gradient(to bottom,black,transparent 90%)}
+header{height:58px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 24px;background:#0c121cdd;position:relative;z-index:2}
+.brand{display:flex;align-items:center;gap:9px;font-weight:850;letter-spacing:.5px}.bolt{color:var(--red);font-size:25px}.version{font-size:10px;color:var(--muted);border:1px solid #344052;border-radius:20px;padding:2px 7px}
+nav{display:flex;gap:22px}nav button,.footer button{border:0;background:none;color:#aeb9c9;cursor:pointer;font:inherit;font-size:13px}nav button:hover,.footer button:hover{color:white}
+main{position:relative;z-index:1;display:flex;align-items:center;flex-direction:column;padding:72px 20px 80px;min-height:calc(100vh - 58px)}
+.hero-logo{font-size:clamp(34px,5vw,48px);font-weight:900;letter-spacing:-1.7px;margin:0 0 29px;display:flex;align-items:center;gap:11px}.hero-logo .bolt{font-size:48px;text-shadow:0 0 24px #ef334055}
+.search-wrap{width:min(590px,94vw);position:relative}.search{height:51px;border:1px solid #2a3749;border-radius:13px;background:#151e2b;display:flex;align-items:center;padding:0 16px;gap:12px;box-shadow:0 12px 35px #0003}.search:focus-within{border-color:#a92b38;box-shadow:0 0 0 3px #ef33401c}
+.search .g{font-weight:900;font-size:19px;background:conic-gradient(#4285f4 0 25%,#34a853 0 50%,#fbbc05 0 75%,#ea4335 0);background-clip:text;color:transparent}
+.search input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--text);font-size:15px}.search input::placeholder{color:#aab5c5}.search button{border:0;background:none;color:#aeb9c9;font-size:18px;cursor:pointer}
+.shortcuts{display:flex;gap:22px;justify-content:center;flex-wrap:wrap;margin-top:35px;max-width:590px}.shortcut{width:65px;display:flex;align-items:center;flex-direction:column;gap:9px;color:#b8c3d2;text-decoration:none;font-size:12px;cursor:pointer}.bubble{height:46px;width:46px;border-radius:50%;background:#1a2635;border:1px solid #2a3749;display:grid;place-items:center;font-size:19px;font-weight:800;transition:.18s}.shortcut:hover .bubble{transform:translateY(-3px);border-color:var(--red);box-shadow:0 7px 24px #ef334033}.bubble.red{background:linear-gradient(145deg,#e73543,#861323);color:white}.bubble.google{background:#f1f3f4;color:#4285f4}.bubble.github{background:#252b36;color:#fff}.bubble.plus{font-size:27px;color:#d6deea}
+.hint{margin-top:34px;color:#68778b;font-size:12px}
+.footer{position:fixed;bottom:0;left:0;right:0;height:38px;display:flex;justify-content:space-between;align-items:center;padding:0 18px;background:#0c121cdd;border-top:1px solid var(--line);z-index:2}.footer button{font-size:12px}
+.panel{display:none;width:min(680px,94vw);margin-top:32px;padding:20px;border:1px solid var(--line);border-radius:15px;background:#101722f2}.panel.show{display:block}.panel h2{margin:0 0 14px;font-size:17px}.panel p{color:var(--muted);font-size:13px}.panel-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px}.tile{border:1px solid var(--line);border-radius:11px;padding:14px;background:#141e2b;color:var(--text);text-align:left;cursor:pointer}.tile:hover{border-color:var(--red)}.tile small{display:block;color:var(--muted);margin-top:5px}
+.modal{display:none;position:fixed;inset:0;background:#0009;z-index:5;align-items:center;justify-content:center;padding:18px}.modal.show{display:flex}.dialog{width:min(390px,100%);background:#111a27;border:1px solid #344052;border-radius:15px;padding:20px}.dialog h3{margin-top:0}.dialog input{width:100%;padding:12px;border-radius:9px;border:1px solid #344052;background:#0b111a;color:white;margin:7px 0 12px}.actions{display:flex;justify-content:flex-end;gap:8px}.actions button{padding:9px 13px;border-radius:8px;border:1px solid #344052;background:#1a2635;color:white;cursor:pointer}.actions .primary{background:var(--red);border-color:var(--red)}
+@media(max-width:600px){header{padding:0 14px}nav{gap:10px}nav button{font-size:12px}main{padding-top:62px}.footer{padding:0 10px}.footer button{font-size:11px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><span class="bolt">ϟ</span><span>XORVANTA</span><span class="version">v1.0</span></div>
+  <nav><button data-panel="apps">▦ Apps</button><button data-panel="games">♧ Games</button><button data-panel="settings">⚙ Settings</button></nav>
+</header>
+<main>
+  <h1 class="hero-logo"><span class="bolt">ϟ</span>XORVANTA</h1>
+  <form class="search-wrap" id="searchForm">
+    <div class="search"><span class="g">G</span><input id="query" autocomplete="off" placeholder="Search the web or enter a URL" aria-label="Search the web or enter a URL"><button aria-label="Search">⌕</button></div>
+  </form>
+  <div class="shortcuts" id="shortcuts">
+    <a class="shortcut" href="https://www.google.com"><span class="bubble google">G</span><span>Google</span></a>
+    <a class="shortcut" href="https://www.youtube.com"><span class="bubble">▶</span><span>YouTube</span></a>
+    <a class="shortcut" href="https://github.com"><span class="bubble github">⌘</span><span>GitHub</span></a>
+    <a class="shortcut" href="https://www.wikipedia.org"><span class="bubble">W</span><span>Wikipedia</span></a>
+    <button class="shortcut" id="addShortcut" style="border:0;background:none"><span class="bubble plus">＋</span><span>New</span></button>
+  </div>
+  <section class="panel" id="apps"><h2>Apps</h2><div class="panel-grid">
+    <button class="tile" onclick="go('https://mail.google.com')">✉ Gmail<small>Email and messages</small></button>
+    <button class="tile" onclick="go('https://drive.google.com')">▣ Drive<small>Files and documents</small></button>
+    <button class="tile" onclick="go('https://classroom.google.com')">▤ Classroom<small>School workspace</small></button>
+    <button class="tile" onclick="go('https://calendar.google.com')">▦ Calendar<small>Schedule and events</small></button>
+  </div></section>
+  <section class="panel" id="games"><h2>Games</h2><p>Choose games and entertainment sites that are permitted on your network.</p><div class="panel-grid">
+    <button class="tile" onclick="go('https://www.coolmathgames.com')">Coolmath Games<small>Browser games</small></button>
+    <button class="tile" onclick="go('https://lichess.org')">Lichess<small>Chess</small></button>
+  </div></section>
+  <section class="panel" id="settings"><h2>Settings</h2><p>Customize your XORVANTA start page.</p><div class="panel-grid">
+    <button class="tile" id="resetShortcuts">↺ Reset shortcuts<small>Restore the default links</small></button>
+    <button class="tile" id="bookmarkPage">☆ Bookmark this page<small>Save XORVANTA locally</small></button>
+  </div></section>
+  <div class="hint">A cleaner starting point for the web.</div>
+</main>
+<div class="footer"><div><button id="support">♡ Support</button>　<button id="about">ⓘ About</button></div><div><button id="bookmarkPage2">☆ Bookmarks</button></div></div>
+<div class="modal" id="modal"><div class="dialog"><h3>Add a shortcut</h3><label for="siteName">Name</label><input id="siteName" placeholder="Example"><label for="siteUrl">Website address</label><input id="siteUrl" placeholder="https://example.com"><div class="actions"><button id="cancel">Cancel</button><button class="primary" id="save">Add shortcut</button></div></div></div>
+<script>
+const $=s=>document.querySelector(s);
+function go(url){window.open(url,'_blank','noopener,noreferrer')}
+$('#searchForm').addEventListener('submit',e=>{e.preventDefault();let q=$('#query').value.trim();if(!q)return;let url=/^https?:\/\//i.test(q)?q:/^[\w-]+\.[a-z]{2,}(\/.*)?$/i.test(q)?'https://'+q:'https://www.google.com/search?q='+encodeURIComponent(q);go(url)});
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.panel').forEach(p=>p.classList.remove('show'));$('#'+b.dataset.panel).classList.add('show')}));
+const modal=$('#modal');$('#addShortcut').onclick=()=>modal.classList.add('show');$('#cancel').onclick=()=>modal.classList.remove('show');
+$('#save').onclick=()=>{let name=$('#siteName').value.trim(),url=$('#siteUrl').value.trim();if(!name||!url)return;if(!/^https?:\/\//i.test(url))url='https://'+url;try{new URL(url)}catch{return}let a=document.createElement('a');a.className='shortcut';a.href=url;a.target='_blank';a.rel='noopener noreferrer';let bubble=document.createElement('span');bubble.className='bubble red';bubble.textContent=name.slice(0,1).toUpperCase();let label=document.createElement('span');label.textContent=name;a.append(bubble,label);$('#addShortcut').before(a);modal.classList.remove('show');$('#siteName').value='';$('#siteUrl').value=''};
+$('#resetShortcuts').onclick=()=>location.reload();
+function bookmark(){alert('To bookmark XORVANTA, use your browser bookmark shortcut: Ctrl + D (or Cmd + D).')}
+$('#bookmarkPage').onclick=bookmark;$('#bookmarkPage2').onclick=bookmark;$('#support').onclick=()=>alert('Thanks for checking out XORVANTA!');$('#about').onclick=()=>alert('XORVANTA v1.0 — an independent browser start page. It does not proxy or bypass network controls.');
+</script>
+</body></html>
