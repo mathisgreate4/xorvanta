@@ -15,12 +15,12 @@ main{max-width:900px;margin:0 auto;padding:clamp(55px,10vh,105px) 22px 80px;text
 <div class="top">
  <div class="tabs"><div class="tab active"><span style="color:#ed2638">ϟ</span><span class="tabname">New Tab — XORVANTA</span><button class="tabx" title="Close tab">×</button></div><button class="newtab" id="newTab" title="New tab">+</button><div style="flex:1"></div><div class="brand"><b>ϟ</b>XORVANTA</div></div>
  <div class="toolbar"><button class="navbtn" id="back" title="Back">‹</button><button class="navbtn" id="forward" title="Forward">›</button><button class="navbtn" id="refresh" title="Refresh">↻</button><div class="address"><span class="lock">⌕</span><input id="address" placeholder="Search or enter a website address" aria-label="Address bar"><button id="go" title="Go">➜</button></div><div class="righttools"><button class="navbtn" id="bookmark" title="Bookmark">☆</button><button class="navbtn" id="add" title="Add shortcut">＋</button></div></div>
- <div class="bookmarks"><a href="https://www.google.com">Google</a><a href="https://www.youtube.com">YouTube</a><a href="https://github.com">GitHub</a><a href="https://www.wikipedia.org">Wikipedia</a><button id="addBookmark">＋ Add shortcut</button></div>
+ <div class="bookmarks"><a href="https://duckduckgo.com">DuckDuckGo</a><a href="https://www.youtube.com">YouTube</a><a href="https://github.com">GitHub</a><a href="https://www.wikipedia.org">Wikipedia</a><button id="addBookmark">＋ Add shortcut</button></div>
 </div>
 <main><h1 class="logo"><span>ϟ</span> XORVANTA</h1><div class="tag">Your web, your way.</div>
  <form class="searchbox" id="searchForm"><span>⌕</span><input id="query" placeholder="Search the web or enter a URL" autocomplete="off"><button type="submit">Search</button></form>
  <section class="section"><div class="sectionhead">Quick access</div><div class="tiles">
- <a class="tile" href="https://www.google.com"><span class="ico">G</span><small>Google</small></a>
+ <a class="tile" href="https://duckduckgo.com"><span class="ico">D</span><small>DuckDuckGo</small></a>
  <a class="tile" href="https://www.youtube.com"><span class="ico">▶</span><small>YouTube</small></a>
  <a class="tile" href="https://github.com"><span class="ico">⌘</span><small>GitHub</small></a>
  <a class="tile" href="https://www.wikipedia.org"><span class="ico">W</span><small>Wikipedia</small></a>
@@ -33,7 +33,7 @@ main{max-width:900px;margin:0 auto;padding:clamp(55px,10vh,105px) 22px 80px;text
 <div class="dialogback" id="dialog"><div class="dialog"><h2>Add a shortcut</h2><label>Website name</label><input id="siteName" placeholder="Example"><label>Website URL</label><input id="siteUrl" placeholder="https://example.com"><div style="text-align:right"><button class="cancel" id="cancel">Cancel</button><button id="save">Add</button></div></div></div>
 <script>
 const $=id=>document.getElementById(id);
-function navigate(value){let q=value.trim();if(!q)return;let url;if(/^https?:\/\//i.test(q))url=q;else if(/^[\w-]+\.[a-z]{2,}(\/.*)?$/i.test(q))url='https://'+q;else url='https://www.google.com/search?q='+encodeURIComponent(q);window.open(url,'_blank','noopener,noreferrer')}
+function navigate(value){let q=value.trim();if(!q)return;let url;if(/^https?:\/\//i.test(q))url=q;else if(/^[\w-]+\.[a-z]{2,}(\/.*)?$/i.test(q))url='https://'+q;else url='https://duckduckgo.com/?q='+encodeURIComponent(q);window.open(url,'_blank','noopener,noreferrer')}
 $('searchForm').addEventListener('submit',e=>{e.preventDefault();navigate($('query').value)});
 $('go').onclick=()=>navigate($('address').value);$('address').addEventListener('keydown',e=>{if(e.key==='Enter')navigate($('address').value)});
 $('newTab').onclick=()=>window.open(location.href,'_blank','noopener');$('refresh').onclick=()=>location.reload();
